@@ -41,7 +41,7 @@ Varyasyonel denklemler, itme anındaki küçük bir hız değişiminin 2029'daki
 
 ## 4. Tartışma
 
-**Yarkovsky ne zaman önemli?** 2036 keyhole'u için önemli olan 2029'dan önceki Yarkovsky. Hareket yönündeki bu küçük ivme 2021–2029 arasında birikip Apophis'in 2029'a varış zamanını, dolayısıyla ζ'yi değiştiriyor; ζ belirsizliğinin %77'si buradan geliyor. A2 ±3σ değişince Apophis tahtada 1,2 km kayarken 2036 keyhole'unun kendisi yalnızca ~2 m kayıyor. Yani kayan keyhole değil, Apophis'in tahtadaki noktası. (2068 gibi daha uzun vadeli ve daha dar keyhole'larda 2029 sonrası Yarkovsky'nin önemi artar; bu adımda incelenmedi.)
+**Yarkovsky ne zaman önemli?** 2036 keyhole'u için önemli olan 2029'dan önceki Yarkovsky. Hareket yönündeki bu küçük ivme 2021–2029 arasında birikip Apophis'in 2029'a varış zamanını, dolayısıyla ζ'yi değiştiriyor; ζ varyansının %77'si A2 ile açıklanıyor (korelasyon 0,876). Bu pay A2'nin yörünge elemanlarıyla ilişkisini de içeriyor; A2 tek başına 1σ değişince ζ yalnızca 0,41 km kayıyor. A2 ±3σ değişince Apophis tahtada 1,2 km kayarken 2036 keyhole'unun kendisi yalnızca ~2 m kayıyor. Yani kayan keyhole değil, Apophis'in tahtadaki noktası. (2068 gibi daha uzun vadeli ve daha dar keyhole'larda 2029 sonrası Yarkovsky'nin önemi artar; bu adımda incelenmedi.)
 
 **Neden hareket yönünde ve günberide?** ζ zamanlamayı ölçtüğü için en etkili itme, Apophis'in periyodunu değiştiren hareket yönündeki itme; radyal itme yaklaşık yüz kat zayıf, düzleme dik itme ise ξ'yi değiştiriyor. Hareket yönündeki itme yörüngenin büyük yarı eksenini cismin o anki hızıyla orantılı değiştirir (Δa ≈ 2a²·v·Δv/GM). Apophis günberide en hızlı olduğu için aynı Δv orada en büyük periyot değişimini yaratıyor; tarama eğrisindeki her vadi bir günberi geçişine denk geliyor (9 yerel en iyinin hepsi günberinin ±26 günü içinde). Uzay araçlarının itkiyi günberide vermesinin (Oberth etkisi) nedeni de aynı.
 
@@ -62,6 +62,6 @@ Varyasyonel denklemler, itme anındaki küçük bir hız değişiminin 2029'daki
 
 ## 6. Sonuç
 
-2029 B-plane'deki ζ belirsizliğinin yaklaşık dörtte üçü Yarkovsky parametresinden (A2) geliyor; A2'nin 2029 sonrası etkisi 2036 keyhole'unun yerini yalnızca birkaç metre değiştiriyor. Apophis'i 2036 keyhole'una götürmek için en az 1,61 mm/s'lik, hareket yönünün tersine ve günberi geçişine yakın (24 Temmuz 2021; günberi 29 Temmuz) bir itme gerekirdi. Gradyan tabanlı yöntem ile differential evolution bu çözüme bağımsız olarak ulaştı (0,58 gün ve %0,03 fark); H3 hipotezi desteklendi.
+2029 B-plane'deki ζ varyansının yaklaşık dörtte üçü Yarkovsky parametresiyle (A2) açıklanıyor; A2'nin 2029 sonrası etkisi 2036 keyhole'unun yerini yalnızca birkaç metre değiştiriyor. Apophis'i 2036 keyhole'una götürmek için en az 1,61 mm/s'lik, hareket yönünün tersine ve günberi geçişine yakın (24 Temmuz 2021; günberi 29 Temmuz) bir itme gerekirdi. Gradyan tabanlı yöntem ile differential evolution bu çözüme bağımsız olarak ulaştı (0,58 gün ve %0,03 fark); H3 hipotezi desteklendi.
 
 Projenin çekirdek soruları (2029 belirsizliği, B-plane, keyhole'lar, Yarkovsky duyarlılığı ve Δv optimizasyonu) bu adımla cevaplandı. Hangi etkinin ve hangi zaman diliminin daha önemli olduğu [Adım 4](adim4_rapor.md)'te inceleniyor.

@@ -56,7 +56,7 @@ Ay, gezegenler ve genel görelilik modelde olmak zorunda; ama kütleleri ve fizi
 
 ![Zaman penceresi](adim4_zaman_penceresi.png)
 
-- Aynı itme ne kadar erken verilirse o kadar etkili. Her yörüngede günberideki itme günötedekinden 1,5–2 kat daha etkili.
+- Aynı itme genel olarak ne kadar erken verilirse o kadar etkili. Günberideki itme, kendisinden önceki günötedekinden bile 1,3–1,5 kat daha etkili; kendisinden sonraki günöteye göre oran 2021–2026 arasında 1,6–1,9 ve 2029'a yaklaştıkça büyüyor.
 - Yarkovsky'nin 63,8 km'lik etkisinin 13,3 km'si 2021'de, 1,4 km'si 2028'de birikiyor.
 - 2029 geçişinden sonra verilen bir itmenin 2036 geçişine etkisi, öncesinde verilenden yaklaşık 39 000 kat küçük. Bu oran Adım 2'deki gerilme katsayısıyla (≈ 38 000) aynı mertebede.
 
