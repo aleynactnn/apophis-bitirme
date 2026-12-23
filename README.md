@@ -13,11 +13,13 @@ Bitirme projesi · Aleyna Çetin · Danışman: Doç. Dr. İhsan Pençe
 
 ## Simülatör
 
-[![Simülatörden kısa bir gösterim: yörünge, 2029 geçişi, hedef düzlemi, keyhole'lar ve "Kendin dene" bölümü](docs/simulator.gif)](docs/simulator.html)
+[![Simülatörden kısa bir gösterim: yörünge, 2029 geçişi, hedef düzlemi, keyhole'lar ve "Kendin dene" bölümü](docs/simulator.gif)](https://aleynactnn.github.io/apophis-bitirme/simulator.html)
 
-[`docs/simulator.html`](docs/simulator.html) projeyi adım adım anlatan etkileşimli bir sayfa (Türkçe ve İngilizce).
+**[Simülatörü tarayıcıda aç](https://aleynactnn.github.io/apophis-bitirme/simulator.html)**
 
-- **Nasıl açılır:** Repo bilgisayarındaysa `docs/simulator.html` dosyasına çift tıkla. GitHub'dan bakıyorsan yukarıdaki bağlantıya gir, "Download raw file" düğmesiyle indir ve inen dosyayı tarayıcıda aç. Tek dosyadır, internet gerektirmez.
+Projeyi adım adım anlatan etkileşimli bir sayfa (Türkçe ve İngilizce).
+
+- **İnternetsiz kullanım:** Sayfa tek dosyadır: [`docs/simulator.html`](docs/simulator.html). Repoyu indirip bu dosyaya çift tıklaman yeterli.
 - **Ne gösterir:** 2029 geçişi, hedef düzlemi, keyhole'lar, gereken itme ve kuvvetler. Her adımın altında "Nasıl hesapladım?" kutusu, ilgili kod ve kaynaklar var.
 - **"Kendin dene":** İtme tarihini, itmenin büyüklüğünü ve Yarkovsky etkisini değiştirip 2036 ve 2051'de ne olacağını gösterir. Temmuz 2021 itmeleri 649 yörüngenin tam hesabından gelir (`15_simulator_verisi`); diğer tarihlerde sonuç yaklaşıktır.
 

@@ -121,6 +121,8 @@ details.code pre b{color:#8fb8ff;font-weight:600}details.code pre i{color:#98a4c
 .pnav button{font:inherit;min-width:38px;min-height:36px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}.pnav button:hover{background:#1a2755}.pnav button:focus-visible{outline:2px solid var(--amber)}
 .pres .pb,.pres .src,.pres details.more,.pres .first .card::after{display:none!important}
 .pres .step p{font-size:clamp(22px,1.55vw,30px)}.pres .step .k{font-size:clamp(17px,1.1vw,22px)}.pres .step .cmp{font-size:clamp(18px,1.2vw,24px)}
+@media(min-width:861px) and (max-width:1120px){.rail li{font-size:12px!important;padding:6px calc((100vw - 760px)/28) 8px!important;letter-spacing:-.01em}.stage .pz{top:66px!important;right:20px!important;bottom:auto!important;font-size:0!important;width:36px;height:32px;padding:0}.pz::before{content:"❚❚";font-size:11px;letter-spacing:1px}.pz[aria-pressed=true]::before{content:"▶";font-size:13px}}
+@media(max-width:860px){.steps{pointer-events:none}.step .card{pointer-events:auto}.stage canvas{pointer-events:none}}
 @media(max-width:860px){.stage .rail{top:8px;left:6px}.out dl{gap:8px;grid-template-columns:.8fr 1.1fr 1fr}.out dd,.out dd.num{font-size:14px!important;font-stretch:100%;letter-spacing:-.01em}.nh b{font-size:21px}.pz{top:12px!important;right:104px!important;font-size:0!important;width:38px;height:35px;padding:0}.pz::before{content:"❚❚";font-size:12px;letter-spacing:1px}.pz[aria-pressed=true]::before{content:"▶";font-size:13px}.step p.src{display:none}}
 </style>
 </head>
@@ -441,7 +443,7 @@ const EFF = {'Ay (doğrusal tahmin)': 'Moon (linear estimate)', 'Merkür (doğru
 
 /* ---------- çizim yardımcıları ---------- */
 const cv = $('cv'); let x, W, H, U = 1, TOP = 64;
-function size() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; U = r.width < 600 ? 1 : cl(Math.min(r.width / 780, r.height / 700), 1, 1.6); W = r.width / U; H = r.height / U; TOP = r.width < 600 ? 50 : 64; cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); cv.parentElement.style.setProperty('--u', U.toFixed(3)); x = cv.getContext('2d'); x.setTransform(d * U, 0, 0, d * U, 0, 0); x.lineJoin = x.lineCap = 'round'; }
+function size() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; U = r.width < 600 ? 1 : cl(Math.min(r.width / 780, r.height / 700), 1, 1.6); W = r.width / U; H = r.height / U; TOP = r.width < 600 && innerWidth <= 860 ? 50 : 64; cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); cv.parentElement.style.setProperty('--u', U.toFixed(3)); x = cv.getContext('2d'); x.setTransform(d * U, 0, 0, d * U, 0, 0); x.lineJoin = x.lineCap = 'round'; }
 let GA = 1;
 const txt = (s, a, b, c = K.mute, f = F12, al = 'left') => { x.font = f; x.fillStyle = c; x.textAlign = al; x.fillText(s, a, b); x.textAlign = 'left'; };
 const dot = (a, b, r, c) => { x.fillStyle = c; x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); };
@@ -470,8 +472,8 @@ const vline = (px, y0, y1) => { x.strokeStyle = 'rgba(242,169,59,.55)'; x.lineWi
 
 /* ---------- sahne başlığı, açıklama ve gösterge ---------- */
 TOP = 64; /* başlığın üst kenarı (rail'in altı) */
-let ariaS = ''; function head(title, sub) { const m = W < 600; if (GA > .5 && ariaS !== title) { ariaS = title; cv.setAttribute('aria-label', title + (sub ? '. ' + sub : '')); } txt(title, m ? 14 : 24, TOP + 18, K.ink, m ? '700 15px Archivo,sans-serif' : '700 18px Archivo,sans-serif'); if (sub && !m) txt(sub, 24, TOP + 40, K.mute, '13.5px Archivo,sans-serif'); }
-function rcard(a, b) { if (W >= 700) { txt(a, W - 24, TOP + 18, K.ink, '700 18px Archivo,sans-serif', 'right'); txt(b, W - 24, TOP + 40, K.amber, FM, 'right'); } else { txt(a + '  ', 14, TOP + 40, K.ink, FM); txt(b, 14 + x.measureText(a + '  ').width, TOP + 40, K.amber, FM); } }
+let ariaS = ''; function head(title, sub, kart) { const m = W < 600; if (GA > .5 && ariaS !== title) { ariaS = title; cv.setAttribute('aria-label', title + (sub ? '. ' + sub : '')); } txt(title, m ? 14 : 24, TOP + 18, K.ink, m ? '700 15px Archivo,sans-serif' : '700 18px Archivo,sans-serif'); if (sub && !m && !(kart && W < 700)) txt(sub, 24, TOP + 40, K.mute, '13.5px Archivo,sans-serif'); }
+function rcard(a, b) { if (W >= 700) { txt(a, W - 24, TOP + 18, K.ink, '700 18px Archivo,sans-serif', 'right'); txt(b, W - 24, TOP + 40, K.amber, FM, 'right'); } else { const l = W < 600 ? 14 : 24; txt(a + '  ', l, TOP + 40, K.ink, FM); x.font = FM; txt(b, l + x.measureText(a + '  ').width, TOP + 40, K.amber, FM); } }
 /* gösterge: [[renk, etiket, tür]] tür: 'line' | 'dash' | 'dot' | 'box' */
 function legend(items, lx, ly) {
   x.font = '13px Archivo,sans-serif'; let px = lx;
@@ -524,7 +526,7 @@ function helio(t, p, mode) {
   const s = Math.min(W * .9 / (bb[1] - bb[0]), (y1 - y0) / (bb[3] - bb[2])), cx = W / 2 - s * (bb[0] + bb[1]) / 2, cy = (y0 + y1) / 2 + s * (bb[2] + bb[3]) / 2, X = a => cx + a * s, Y = b => cy - b * s;
   path(EO, X, Y, 'rgba(106,164,255,.55)', 1.4);
   if (intro) {
-    head(T('Güneş çevresinde iki yörünge', 'Two orbits around the Sun'), T('Yukarıdan bakış: Dünya mavi, Apophis kırmızı', 'Seen from above: Earth in blue, Apophis in red'));
+    head(T('Güneş çevresinde iki yörünge', 'Two orbits around the Sun'), T('Yukarıdan bakış: Dünya mavi, Apophis kırmızı', 'Seen from above: Earth in blue, Apophis in red'), 1);
     path(BEF, X, Y, 'rgba(229,72,123,.45)', 1.4);
     const dt = cl(t - lastT, 0, .1); lastT = t;
     const yk = yy => O.findIndex(q => q[0] >= 2451545 + (yy - 2000) * 365.25 - .5);
@@ -557,7 +559,7 @@ function helio(t, p, mode) {
 const FQ = FL.map(q => q[3]), fpk = FQ.indexOf(Math.min(...FQ));
 let flyI = 0, flyT = -99, camR = 4.7e5, flyHold = 0;
 function flyby(t, p) {
-  head(T('13 Nisan 2029: Dünya\'nın yanından geçiş', '13 April 2029: the flyby'), T('Dünya ve mesafeler ölçekli; Apophis görünsün diye büyütüldü', 'Earth and distances are to scale; Apophis is enlarged so you can see it'));
+  head(T('13 Nisan 2029: Dünya\'nın yanından geçiş', '13 April 2029: the flyby'), T('Dünya ve mesafeler ölçekli; Apophis görünsün diye büyütüldü', 'Earth and distances are to scale; Apophis is enlarged so you can see it'), 1);
   const n = FL.length; if (t - flyT > .6 || t < flyT) { flyI = 0; camR = 4.7e5; flyHold = 0; }
   const dt = cl(t - flyT, 0, .1); flyT = t;
   let over; [flyI, over] = timeline(FQ, 3e4, 6e5, [[0, '−24', 'left'], [72, '−12'], [216, '+12'], [n - 1, '+24 ' + T('saat', 'h'), 'right']], T('Dünya\'nın merkezine uzaklık', 'Distance from Earth\'s centre'), fpk, T('en yakın', 'closest'), flyI);
@@ -789,7 +791,7 @@ function scrollFx() {
 let mobH = 380, stageOn = true; new IntersectionObserver(es => { stageOn = es[0].isIntersecting; }).observe(document.querySelector('.stage'));
 function frame(now) {
   if (!stageOn) { requestAnimationFrame(frame); return; }
-  scrollFx(); const t = RM ? 0 : Math.max(0, (now - t0) / 1000), tg = now / 1000; bg(RM ? 0 : tg); const fh = H, mob = W < 600;
+  scrollFx(); const t = RM ? 0 : Math.max(0, (now - t0) / 1000), tg = now / 1000; bg(RM ? 0 : tg); const fh = H, mob = W < 600 && innerWidth <= 860;
   HV = {x: MS.x, y: MS.y, on: MS.on};
   if (mob) { const c = elOf(cur).firstElementChild, want = c.querySelector('details[open]') ? mobH : cl(fh * .94 - c.offsetHeight + 14, 250, fh * .62); mobH += (want - mobH) * (RM ? 1 : .2); H = mobH; x.save(); }
   const a = RM ? 1 : Math.min(1, t / 0.5), ea = a * a * (3 - 2 * a);
